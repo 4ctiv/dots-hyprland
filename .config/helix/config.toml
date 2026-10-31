@@ -64,6 +64,9 @@ C-s = ":write"
 C-home = "goto_file_start"
 C-end = "goto_file_end"
 
+[keys.normal.space.i] # inline toggles
+i = ":toggle lsp.display-inlay-hints"
+
 [keys.select]
 F11 = ["search_selection", "global_search"] # press enter to search selection
 
