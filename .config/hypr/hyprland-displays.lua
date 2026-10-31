@@ -32,7 +32,6 @@ hl.monitor({
     mode = "preferred",
     position = "auto-left",
     scale = "1",
-    transform = 0,
     vrr = 1,
     cm = "auto",
 })
@@ -43,6 +42,7 @@ hl.monitor({
     transform = 0,
     position = "auto-up",
     scale = "1",
+    transform = 0,
     vrr = 1,
 })
 hl.monitor({

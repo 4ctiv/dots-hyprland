@@ -8,6 +8,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("systemctl start --user xdg-desktop-portal-gtk.service")
     hl.exec_cmd("systemctl start --user xdg-desktop-portal.service")
     hl.exec_cmd("systemctl start --user gnome-keyring-daemon.socket")
+    hl.exec_cmd("systemctl start --user hyprpolkitagent.service")
     hl.exec_cmd("systemctl start --user hyprsunset.service")
     hl.exec_cmd("systemctl start --user hyprpaper.service")
     hl.exec_cmd("systemctl start --user hypridle.service")
@@ -38,3 +39,4 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("iio-hyprland") -- laptop: monitor auto-rotation
 end)
 
+-- Further autostart apps in ~/.config/auostart/*.desktop

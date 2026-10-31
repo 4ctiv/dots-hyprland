@@ -115,7 +115,7 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    name = "specialws-border",
+    name = "specialWs-border",
     match = {
         workspace = "special",
     },

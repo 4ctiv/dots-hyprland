@@ -1,6 +1,6 @@
 #!/bin/bash
 
-which jq >/dev/null 2>/dev/null || kitty bash -c 'echo "Installing jq" && sudo pacman -S jq'
+which jq      >/dev/null 2>/dev/null || kitty bash -c 'echo "Installing jq" && sudo pacman -S jq'
 which xdotool >/dev/null 2>/dev/null || kitty bash -c 'echo "Installing xdotool" && sudo pacman -S xdotool'
 
 case "$(hyprctl activewindow -j | jq -r ".class" | tr '[:upper:]' '[:lower:]' )" in

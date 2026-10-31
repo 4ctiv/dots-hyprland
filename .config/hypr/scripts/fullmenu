@@ -5,7 +5,7 @@ STYLE="$HOME/.config/hypr/wofifull/style.css"
 COLORS="$HOME/.config/hypr/wofifull/colors"
 
 # eval $(ssh-agent) # Launched apps get ssh-agent access
-which wofi >/dev/null && echo "wofi dependency satisfied" || kitty bash -c 'yay -S wofi'
+which wofi >/dev/null && echo "wofi dependency satisfied" || kitty bash -c 'echo "Installing wofi" && sudo pacman -S wofi'
 
 #if [[ -f $(which nwg-drawer) ]];then
 #  if [[ ! $(pgrep -u $USER nwg-drawer) ]];then
