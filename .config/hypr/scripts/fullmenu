@@ -1,25 +1,23 @@
 #!/bin/bash
+# Alternatives to wofi:
+# nwg-drawer, quickshell
+
+which wofi >/dev/null || kitty bash -c 'sudo pacman -S wofi'
 
 CONFIG="$HOME/.config/hypr/wofifull/config"
 STYLE="$HOME/.config/hypr/wofifull/style.css"
 COLORS="$HOME/.config/hypr/wofifull/colors"
+wofi_command="wofi --show drun \
+  --conf "${CONFIG}" --style "${STYLE}" --color "${COLORS}" \
+  --cache-file=~/.cache/wofi-fullmenu \
+  --prompt 'Search...' \
+  --modi drun,run,window
+"
 
-# eval $(ssh-agent) # Launched apps get ssh-agent access
-which wofi >/dev/null && echo "wofi dependency satisfied" || kitty bash -c 'echo "Installing wofi" && sudo pacman -S wofi'
+main() {
+  choice="$( ${wofi_command} | cut -d. -f1 )"
+}
 
-#if [[ -f $(which nwg-drawer) ]];then
-#  if [[ ! $(pgrep -u $USER nwg-drawer) ]];then
-#    timeout -k 9 30s nwg-drawer # Auto close after 30 seconds -> if nin responsive
-#  else
-#    pkill nwg-drawer
-#  fi
-#  exit 0
-#fi
-
-if [[ ! $(pgrep -u $USER wofi) ]]; then
-  wofi --modi drun,run,window --show drun --prompt 'Search...' --conf "${CONFIG}" --style "${STYLE}" --color "${COLORS}"
-else
-  pkill wofi || pkill -9 wofi &
-fi
-exit 0
+pkill -u "$USER" wofi || main
+exit $?
 

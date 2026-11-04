@@ -190,6 +190,7 @@ blender               # 3D modeling
 # Virtualization & Remote
 qemu-desktop          # vm hypervisor (GUI)
 virt-manager          # vm manager
+swtpm                 # vm virtual tpm
 #looking-glass        # Optional: VM Hardware acceleration
 remmina               # Remote Desktop (Client)
 freerdp               # Allow rdp connections in remmina

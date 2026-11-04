@@ -37,7 +37,7 @@ hl.monitor({
 })
 hl.monitor({
     output = uMon,
-  --mirror = mMon,
+    mirror = mMon,
     mode = "preferred",
     transform = 0,
     position = "auto-up",

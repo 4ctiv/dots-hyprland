@@ -37,11 +37,11 @@ require("hyprland-theme")
 
 -- Hyprland
 hl.env("HYPRCURSOR_SIZE", "24")
-  --hl.env("HYPRLAND_NO_RT", "1"
-  --hl.env("HYPRLAND_TRACE", "1")
-  --hl.env("HYPRLAND_NO_SD_NOTIFY", "1")
-  --hl.env("HYPRLAND_NO_SD_VARS", "1")
-  --hl.env("HYPRLAND_CONFIG", "~/.config/hypr/hyprland.lua")
+--hl.env("HYPRLAND_NO_RT", "1"
+--hl.env("HYPRLAND_TRACE", "1")
+--hl.env("HYPRLAND_NO_SD_NOTIFY", "1")
+--hl.env("HYPRLAND_NO_SD_VARS", "1")
+--hl.env("HYPRLAND_CONFIG", "~/.config/hypr/hyprland.lua")
 -- XDG (if not uwsm session)
 hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
@@ -66,7 +66,7 @@ hl.env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
 hl.env("CLUTTER_BACKEND", "wayland")
 
 -- SSH-Agent
-  --hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR").."/ssh-agent.socket")
+--hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR").."/ssh-agent.socket")
 
 -----------
 --- GPU ---
@@ -102,42 +102,52 @@ require("hyprland-displays")
 -------------------------
 
 -- Scratchpad
+-- hl.on(
+--   "workspace.created",
+--   function(ws)
+--     if ws.name ~= "special:quaketerm" then return end
+--     if not ws.is_empty then return end
+
+--     hl.exec_cmd(term, { workspace = ws.name .. " silent" })
+--   end
+-- )
 hl.workspace_rule({
-    workspace = "special:special",
-    on_created_empty = "[workspace special:special; float; size 1900 324; move 10 40; silent; opacity 0.7;] " .. term,
+  workspace = "special:special",
+  on_created_empty = "[workspace special:special; float; size 1900 324; move 10 40; silent; opacity 0.7;] " .. term,
 })
 
 hl.curve("overshoot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.1 } } })
 hl.animation({
-    leaf = "specialWorkspace",
-    enabled = true,
-    speed = 10,
-    bezier = "overshoot",
-    style = "slidefadevert -20%",
+  leaf = "specialWorkspace",
+  enabled = true,
+  speed = 10,
+  bezier = "overshoot",
+  style = "slidefadevert -20%",
 })
 
 -- Drawing
 hl.workspace_rule({
-    workspace = "special:draw",
-    gaps_in = 0,
-    gaps_out = 0,
-    on_created_empty = "[workspace special:draw] which gromit-mpx || " .. term .. " bash -c \"paru -S gromit-mpx\" ; gromit-mpx --active",
-  })
+  workspace = "special:draw",
+  gaps_in = 0,
+  gaps_out = 0,
+  on_created_empty = "[workspace special:draw] which gromit-mpx || " ..
+      term .. " bash -c \"paru -S gromit-mpx\" ; gromit-mpx --active",
+})
 
 -- Screenshot
 hl.workspace_rule({
-    workspace = "special:screenshot",
-    gaps_in = 0,
-    gaps_out = 0,
-    on_created_empty = screenshot,
+  workspace = "special:screenshot",
+  gaps_in = 0,
+  gaps_out = 0,
+  on_created_empty = screenshot,
 })
 
 -- Mail
 hl.workspace_rule({
-    workspace = "name:mail",
-    gaps_in = 0,
-    gaps_out = 0,
-    on_created_empty = "thunderbird",
+  workspace = "name:mail",
+  gaps_in = 0,
+  gaps_out = 0,
+  on_created_empty = "thunderbird",
 })
 
 --------------------------------------------------------------------------------
@@ -147,215 +157,241 @@ hl.workspace_rule({
 ---------------------------------------
 ---      Special Window Rules       ---
 ---------------------------------------
+
 hl.window_rule({
+    name = "hide-windows-in-screen-capture",
     match = {
-        class = "^(Emulator)$",
+        class = ".*(hyprpolkitagent|keepassxc|wofi|[Tt]hunderbird|[Cc]inny|teams-for-linux).*",
     },
-    float = true,
+    no_screen_share = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(squeekboard)$",
-        title = "^(Squeekboard)$",
-    },
-    float = true,
+  match = {
+    --initial_title = "^.*\\[[Ll]ocked\\].*$",
+    initial_class = "^(org.keepassxc.KeePassXC|[Kk]ee[Pp]ass[Xx][Cc])$",
+  },
+  float = true,
+  center = true,
+  --size = {math.max(800, hl.get_active_monitor().width / 2) , math.max(600, hl.get_active_monitor().height / 2)},
 })
 
 hl.window_rule({
-    match = {
-        class = "^(Minecraft Launcher)$",
-        title = "^(Minecraft Launcher)$",
-    },
-    float = true,
+  match = {
+    class = "^(Emulator)$",
+  },
+  float = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^.*(polkit).*$              title:^(Auth).*$",
-    },
-    pin = true,
+  match = {
+    class = "^(squeekboard)$",
+    title = "^(Squeekboard)$",
+  },
+  float = true,
 })
 
 hl.window_rule({
-    match = {
-        title = "^([Pp]icture-in-[Pp]icture)$",
-    },
-    float = true,
-    pin = true,
-    no_blur = true,
-    no_initial_focus = true,
-    size = "(monitor_w*0.25) (monitor_h*0.25)",
-    move = "10 (monitor_h*0.75 - 10)",
-    opacity = 0.8,
+  match = {
+    class = "^(Minecraft Launcher)$",
+    title = "^(Minecraft Launcher)$",
+  },
+  float = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(quickgui)$",
-        title = "^(quickgui)$",
-    },
-    float = true,
-    center = true,
+  match = {
+    class = "^.*(polkit).*$              title:^(Auth).*$",
+  },
+  pin = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(.*showmethekey(-gtk)?)$",
-        title = "^([Ff]loating [Ww]indow -.*)$",
-    },
-    float = true,
-    pin = true,
-    size = "(monitor_w*0.6) (monitor_h*0.05)",
-    move = "(monitor_w*0.2) (monitor_h*0.92)",
-    rounding = 15,
-    no_shadow = true,
-    border_size = 0,
-    no_focus = true,
-    no_blur = true,
+  match = {
+    title = "^([Pp]icture-in-[Pp]icture)$",
+  },
+  float = true,
+  pin = true,
+  no_blur = true,
+  no_initial_focus = true,
+  size = "(monitor_w*0.25) (monitor_h*0.25)",
+  move = "10 (monitor_h*0.75 - 10)",
+  opacity = 0.8,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(net.sapples.LiveCaptions)$",
-    },
-    float = true,
-    pin = true,
-    size = "(monitor_w*0.6) (monitor_h*0.05)",
-    move = "(monitor_w*0.2) (monitor_h*0.92)",
-    opacity = 0.7,
-    rounding = 15,
-    no_shadow = true,
-    border_size = 0,
-    no_initial_focus = true,
-    no_blur = true,
+  match = {
+    class = "^(quickgui)$",
+    title = "^(quickgui)$",
+  },
+  float = true,
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        float = 1,
-    },
-    border_size = 3,
+  match = {
+    class = "^(.*showmethekey(-gtk)?)$",
+    title = "^([Ff]loating [Ww]indow -.*)$",
+  },
+  float = true,
+  pin = true,
+  size = "(monitor_w*0.6) (monitor_h*0.05)",
+  move = "(monitor_w*0.2) (monitor_h*0.92)",
+  rounding = 15,
+  no_shadow = true,
+  border_size = 0,
+  no_focus = true,
+  no_blur = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "(blueberry)",
-    },
-    center = true,
+  match = {
+    class = "^(net.sapples.LiveCaptions)$",
+  },
+  float = true,
+  pin = true,
+  size = "(monitor_w*0.6) (monitor_h*0.05)",
+  move = "(monitor_w*0.2) (monitor_h*0.92)",
+  opacity = 0.7,
+  rounding = 15,
+  no_shadow = true,
+  border_size = 0,
+  no_initial_focus = true,
+  no_blur = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "(wofi)",
-    },
-    center = true,
+  match = {
+    float = 1,
+  },
+  border_size = 3,
 })
 
 hl.window_rule({
-    match = {
-        class = "(lutris)",
-    },
-    center = true,
+  match = {
+    class = "(blueberry)",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "(rnote)",
-    },
-    center = true,
+  match = {
+    class = "(wofi)",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "(xournalpp)",
-    },
-    center = true,
+  match = {
+    class = "(lutris)",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(pamac)$",
-    },
-    center = true,
+  match = {
+    class = "(rnote)",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(wine)$",
-    },
-    center = true,
+  match = {
+    class = "(xournalpp)",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(update)$",
-        title = "^(update)$",
-    },
-    float = true,
-    animation = "popin",
-    size = "(monitor_w*0.6) (monitor_h*0.5)",
-    center = true,
+  match = {
+    class = "^(pamac)$",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(.*[Ww]aydroid.*)$",
-    },
-    float = true,
-    size = "((monitor_h%1000)*(9/16)) (monitor_h%1000)",
+  match = {
+    class = "^(wine)$",
+  },
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(clock)$",
-        title = "^(clock)$",
-    },
-    float = true,
-    size = "(monitor_w*0.33) (monitor_h*0.27)",
-    center = true,
+  match = {
+    class = "^(update)$",
+    title = "^(update)$",
+  },
+  float = true,
+  animation = "popin",
+  size = "(monitor_w*0.6) (monitor_h*0.5)",
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(galculator)$",
-        title = "^(galculator)$",
-    },
-    float = true,
+  ["fullscreen_state"] = "0 0",
+  ["match"] = {
+    ["class"] = "[Kk]itty"
+  }
 })
 
 hl.window_rule({
-    match = {
-        class = ".*(Calculator).*",
-        title = "^(Calculator)$",
-    },
-    float = true,
-    size = "360 620",
-    center = true,
+  match = {
+    class = "^(.*[Ww]aydroid.*)$",
+  },
+  float = true,
+  size = "((monitor_h%1000)*(9/16)) (monitor_h%1000)",
 })
 
 hl.window_rule({
-    match = {
-        class = "^(xdg-desktop-portal[^ ]*)$",
-        title = "^.*([Oo]pen).*$",
-    },
-    float = true,
-    size = "(monitor_w*0.6) (monitor_h*0.5)",
-    center = true,
+  match = {
+    class = "^(clock)$",
+    title = "^(clock)$",
+  },
+  float = true,
+  size = "(monitor_w*0.33) (monitor_h*0.27)",
+  center = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^([Gg]romit-mpx)$",
-    },
-    workspace = "special:draw",
-    suppress_event = "fullscreen",
-    no_shadow = true,
-    border_size = 0,
-    no_anim = true,
-    no_blur = true,
-    no_dim = true,
-    float = true,
+  match = {
+    class = "^(galculator)$",
+    title = "^(galculator)$",
+  },
+  float = true,
+})
+
+hl.window_rule({
+  match = {
+    class = ".*(Calculator).*",
+    title = "^(Calculator)$",
+  },
+  float = true,
+  size = "360 620",
+  center = true,
+})
+
+hl.window_rule({
+  match = {
+    class = "^(xdg-desktop-portal[^ ]*)$",
+    title = "^.*([Oo]pen).*$",
+  },
+  float = true,
+  size = "(monitor_w*0.6) (monitor_h*0.5)",
+  center = true,
+})
+
+hl.window_rule({
+  match = {
+    class = "^([Gg]romit-mpx)$",
+  },
+  workspace = "special:draw",
+  suppress_event = "fullscreen",
+  no_shadow = true,
+  border_size = 0,
+  no_anim = true,
+  no_blur = true,
+  no_dim = true,
+  float = true,
 })
 
 hl.window_rule({
@@ -367,44 +403,44 @@ hl.window_rule({
 })
 
 hl.window_rule({
-    match = {
-        class = "^(flameshot)$",
-    },
-    workspace = "special:screenshot",
-    suppress_event = "fullscreen",
-    stay_focused = true,
-    no_shadow = true,
-    border_size = 0,
-    no_anim = true,
-    no_blur = true,
-    no_dim = true,
-    float = true,
-    move = "(0) (0)",
-    pin = true,
+  match = {
+    class = "^(flameshot)$",
+  },
+  workspace = "special:screenshot",
+  suppress_event = "fullscreen",
+  stay_focused = true,
+  no_shadow = true,
+  border_size = 0,
+  no_anim = true,
+  no_blur = true,
+  no_dim = true,
+  float = true,
+  move = "(0) (0)",
+  pin = true,
 })
 
 hl.window_rule({
-    match = {
-        class = "^(md.[Oo]bsidian.[Oo]bsidian)$",
-        initial_title = "^Settings -.*$",
-    },
-    float = true,
-    center = true,
-    size = {"monitor_w * 0.5", "monitor_h * 0.5"}
+  match = {
+    class = "^(md.[Oo]bsidian.[Oo]bsidian)$",
+    initial_title = "^Settings -.*$",
+  },
+  float = true,
+  center = true,
+  size = { "monitor_w * 0.5", "monitor_h * 0.5" }
 })
 
 hl.window_rule({
-    match = {
-        class = "^(.*[Pp]apers)$",
-    },
-    suppress_event = "fullscreen",
+  match = {
+    class = "^(.*[Pp]apers)$",
+  },
+  suppress_event = "fullscreen",
 })
 
 hl.window_rule({
-    match = {
-        class = "^(Godot)$",
-    },
-    float = false,
+  match = {
+    class = "^(Godot)$",
+  },
+  float = false,
 })
 
 -------------------
@@ -429,37 +465,37 @@ require("hyprland-autostart")
 ---      General configuration      ---
 ---------------------------------------
 hl.config({
-    general = {
-        layout = "dwindle", -- dwindle/master/scrolling/monocle
-        no_focus_fallback = true,
-        allow_tearing = true,
-    },
-    -- Per Layout Configuration
-    -- See https://wiki.hyprland.org/Configuring/LAYOUT-Layout
-    dwindle = {
-        preserve_split = true,
-    },
-    master = {
-        -- See https://wiki.hyprland.org/Configuring/Master-Layout
-        new_on_top = true,
-        mfact = 0.5,
-    },
-    scrolling = {
-        fullscreen_on_one_column = true,
-    },
+  general = {
+    layout = "dwindle", -- dwindle/master/scrolling/monocle
+    no_focus_fallback = true,
+    allow_tearing = true,
+  },
+  -- Per Layout Configuration
+  -- See https://wiki.hyprland.org/Configuring/LAYOUT-Layout
+  dwindle = {
+    preserve_split = true,
+  },
+  master = {
+    -- See https://wiki.hyprland.org/Configuring/Master-Layout
+    new_on_top = true,
+    mfact = 0.5,
+  },
+  scrolling = {
+    fullscreen_on_one_column = true,
+  },
 })
 
 ---------------------------------------
 ---        MISC Configuration       ---
 ---------------------------------------
 hl.config({
-    misc = {
-        -- Battery optimisation: enable vfr (variable refresh rate)
-        vrr = 3,
-        disable_hyprland_logo = true,
-        disable_splash_rendering = true,
-        mouse_move_enables_dpms = true,
-        on_focus_under_fullscreen = 2,
-        enable_anr_dialog = false, -- Disabe "App not responding" prompts
-    },
+  misc = {
+    -- Battery optimisation: enable vfr (variable refresh rate)
+    vrr = 3,
+    disable_hyprland_logo = true,
+    disable_splash_rendering = true,
+    mouse_move_enables_dpms = true,
+    on_focus_under_fullscreen = 2,
+    enable_anr_dialog = false, -- Disabe "App not responding" prompts
+  },
 })

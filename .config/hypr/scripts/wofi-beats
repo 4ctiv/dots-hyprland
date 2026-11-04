@@ -1,16 +1,16 @@
 #!/bin/bash
 
+which wofi >/dev/null || kitty bash -c 'pacman -S wofi'
+
 ## Files
-CONFIG="$HOME/.config/hypr/wofi/config"
+CONFIG="$HOME/.config/hypr/wofi/config_radio"
 STYLE="$HOME/.config/hypr/wofi/style.css"
 COLORS="$HOME/.config/hypr/wofi/colors"
 BASE_CMD="mpv --vid=no"
-
-## Wofi Command
-wofi_command="wofi --show dmenu \
+wofi_command="wofi --show dmenu  \
       --conf ${CONFIG} --style ${STYLE} --color ${COLORS} \
-      --width=350 --height=380 \
-      --cache-file=/dev/null \
+      --width=350 --height=380   \
+      --cache-file=/dev/null     \
       --hide-scroll --no-actions \
       --define=matching=fuzzy"
 
@@ -37,7 +37,7 @@ menu(){
 }
 
 main() {
-  choice=$(menu | ${wofi_command} | cut -d. -f1)
+  choice="$(menu | ${wofi_command} | cut -d. -f1)"
 
   case $choice in
     00)
@@ -123,7 +123,7 @@ main() {
       return
       ;;
   esac
-
 }
 
-pkill -f http && notify-send "Lofi Radio stopped" || main
+pkill -u "$USER" -f http && notify-send "Lofi Radio stopped" || { pkill -u "$USER" wofi || main; }
+exit 0

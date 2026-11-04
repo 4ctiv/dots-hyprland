@@ -1,0 +1,26 @@
+#!/bin/bash
+
+which wofi >/dev/null || kitty bash -c 'sudo pacman -S wofi'
+
+# Do not apply for some reason
+CONFIG="$HOME/.config/hypr/wofi/config_cliphist"
+STYLE="$HOME/.config/hypr/wofi/style.css"
+COLORS="$HOME/.config/hypr/wofi/colors"
+wofi_command="wofi --show dmenu \
+  --conf ${CONFIG} --style ${STYLE} --color ${COLORS} \
+  --cache-file=/dev/null  \
+  --define=matching=fuzzy \
+  --hide-scroll --no-actions
+"
+
+menu(){
+  printf "$(cliphist list)"
+}
+
+main() {
+  choice="$( menu | ${wofi_command} | cut -d. -f1 )"
+  printf "$choice" | cliphist decode | wl-copy
+}
+
+pkill -u "$USER" wofi || main
+exit $?
