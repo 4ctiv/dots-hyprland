@@ -20,14 +20,14 @@ timeout="60"
 main () {
   while [[ true ]]; do
     if [[ ! -z "$(ps aux | grep -o -m 1 -E '[Q|q]mmp')" ]];then
-      qmmp --nowplaying "%p @ %t" > "$output"
+      qmmp --nowplaying "%p @ %t	|	" > "$output"
     else
       title="$(playerctl metadata title 2>/dev/null)"
       artist="$(playerctl metadata artist 2>/dev/null)"
       if [[ -z "$title" ]] || [[ -z "$artist" ]];then
-        echo "" > "$output"
+        printf "" > "$output/n"
       else
-        echo "${artist} @ ${title}" > "$output"
+        printf "${artist} @ ${title}	|	\n" > "$output"
       fi
     fi
     if [[ -z "$loop" ]]; then break; else sleep "$timeout"; fi
@@ -49,14 +49,14 @@ handle_args () {
         ;;
       "-f"|"--file")
         output="$2";
-        echo "Writing output to $2"
+        printf "Writing output to $2\n"
         shift 2;
         ;;
       "-t"|"--timeout")
         if [[ "$2" =~ ^[1-9][0-9]*$ ]];then
           timeout="$2";
         else
-          echo "Timeout is not a natural number above 0"
+          printf "Timeout is not a natural number above 0\n"
           exit 1
         fi
         shift 2;

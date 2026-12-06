@@ -7,14 +7,18 @@ CONFIG="$HOME/.config/hypr/wofi/config_cliphist"
 STYLE="$HOME/.config/hypr/wofi/style.css"
 COLORS="$HOME/.config/hypr/wofi/colors"
 wofi_command="wofi --show dmenu \
-  --conf ${CONFIG} --style ${STYLE} --color ${COLORS} \
+  --conf \"${CONFIG}\" --style ${STYLE} --color ${COLORS} \
   --cache-file=/dev/null  \
   --define=matching=fuzzy \
   --hide-scroll --no-actions
 "
 
 menu(){
-  printf "$(cliphist list)"
+  cliphist list
+}
+
+clear(){
+  cliphist wipe
 }
 
 main() {

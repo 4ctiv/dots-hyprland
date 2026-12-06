@@ -161,7 +161,7 @@ hl.workspace_rule({
 hl.window_rule({
     name = "hide-windows-in-screen-capture",
     match = {
-        class = ".*(hyprpolkitagent|keepassxc|wofi|[Tt]hunderbird|[Cc]inny|teams-for-linux).*",
+        class = ".*(hyprpolkitagent|keepassxc|wofi|[Tt]hunderbird|[Cc]inny|teams-for-linux|[Ww]ebex|[Ss]lack).*",
     },
     no_screen_share = true,
 })

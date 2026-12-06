@@ -34,6 +34,7 @@ flatpak
 paru                 # aur package manager || Alt.: yay
 downgrade            # allow downgrading packages
 # System core
+fwupd                # Firmware update manager (cli)
 grub                 # Boot manager
 grub-btrfs           #
 systemd              # Init system
@@ -118,6 +119,7 @@ blueman              # Bluetooth manager (GUI)
 testdisk             # Data recovery tool (CLI)
 gparted              # Partititon manager (GUI)
 gnome-disk-utility   # Disk mount manager (GUI)
+dosfstools           # FAT support (gparted)
 btrfsmaintenance     # btrfs helper (scripts)
 btrfs-assistant      # btrfs helper (GUI)
 btrfs-progs          # btrfs tools
