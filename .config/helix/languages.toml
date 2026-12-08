@@ -1,5 +1,6 @@
 # Language-Server configuration
 # Verify setup via: `helix --health $language`
+# Install: https://helix-editor.vercel.app/reference/language-servers
 
 [language-server.clangd.config]
   command = "clangd"

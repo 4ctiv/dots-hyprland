@@ -225,7 +225,7 @@ hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd(lock))
 hl.bind(mainMod .. " + CTRL + P", hl.dsp.exec_cmd("pin"))
 hl.bind(mainMod .. " + CTRL + Q", hl.dsp.exec_cmd("killall wlogout; wlogout -l ~/.config/hypr/wlogout/layout -c ~/.config/hypr/wlogout/style.css"))
 hl.bind(mainMod .. " + CTRL + S", hl.dsp.exec_cmd("exec hyprctl dispatch movewindoworgroup r"))
-hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd(clip_hist))
 hl.bind(mainMod .. " + CTRL + W", function()
     -- test via `hyprctl repl ' ... '`
     local win = hl.get_active_window()
@@ -248,7 +248,7 @@ hl.bind(mainMod .. " + ALT + G", hl.dsp.exec_cmd(gamemode))
 hl.bind(mainMod .. " + ALT + L", hl.dsp.exec_cmd(lock))
 hl.bind(mainMod .. " + ALT + M", hl.dsp.exec_cmd(speak_toggle .. " && notify-send -t 1000 \"Mic $(pactl get-source-mute @DEFAULT_SOURCE@)\""))
 hl.bind(mainMod .. " + ALT + N", hl.dsp.exec_cmd(sound_toggle .. " && notify-send -t 1000 \"Aux $(pactl get-sink-mute @DEFAULT_SINK@)\""))
-hl.bind(mainMod .. " + ALT + V", hl.dsp.exec_cmd("cliphist list | wofi --dmenu | cliphist decode | wl-copy"))
+hl.bind(mainMod .. " + ALT + V", hl.dsp.exec_cmd("cliphist wipe && notify-send 'Clipboard history cleared'  "))
 hl.bind(mainMod .. " + ALT + T", hl.dsp.exec_cmd(scriptsDir .. "/toggle_touch pad"))
 
 -- [SUPER] + [CTRL] + [ALT] + [?]
@@ -405,6 +405,44 @@ if hl.plugin.hyprgrass then
                 --hl.dispatch(hl.dsp.exec_cmd('notify-send "Swipe Down"', {}))
                 hl.dispatch(hl.dsp.exec_cmd(fullmenu, { stay_focused = true }))
              end,
+  }
+
+  -- Move floating windows
+  hl.plugin.hyprgrass.gesture {
+    pattern = { kind = "swipe", fingers="2",  direction = "left"},
+    action = function()
+                --hl.dispatch(hl.dsp.exec_cmd('notify-send "Hold detected"', {}))
+                if hl.get_active_window().floating then
+                  hl.dispatch(hl.dsp.window.move({ direction = "l" }))
+                end
+              end,
+  }
+  hl.plugin.hyprgrass.gesture {
+    pattern = { kind = "swipe", fingers="2",  direction = "right"},
+    action = function()
+                --hl.dispatch(hl.dsp.exec_cmd('notify-send "Hold detected"', {}))
+                if hl.get_active_window().floating then
+                  hl.dispatch(hl.dsp.window.move({ direction = "r" }))
+                end
+              end,
+  }
+  hl.plugin.hyprgrass.gesture {
+    pattern = { kind = "swipe", fingers="2",  direction = "up"},
+    action = function()
+                --hl.dispatch(hl.dsp.exec_cmd('notify-send "Hold detected"', {}))
+                if hl.get_active_window().floating then
+                  hl.dispatch(hl.dsp.window.move({ direction = "u" }))
+                end
+              end,
+  }
+  hl.plugin.hyprgrass.gesture {
+    pattern = { kind = "swipe", fingers="2",  direction = "down"},
+    action = function()
+                --hl.dispatch(hl.dsp.exec_cmd('notify-send "Hold detected"', {}))
+                if hl.get_active_window().floating then
+                  hl.dispatch(hl.dsp.window.move({ direction = "d" }))
+                end
+              end,
   }
 end
 

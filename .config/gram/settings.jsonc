@@ -28,7 +28,7 @@
     "thumb": "hover"
   },
   "show_wrap_guides": true,
-  "preferred_line_length": 100,
+  "preferred_line_length": 80,
   "tab_size": 2,
   "use_tabs": false,
   "auto_indent_on_paste": true,

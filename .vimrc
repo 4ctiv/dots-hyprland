@@ -62,6 +62,16 @@ let g:ale_cpp_clangformat_options = '-style="{BasedOnStyle: llvm, ColumnLimit: 8
   \ }
   \}
 
+" Vim grep recursive on codebase
+" `:copen` ~ navigation menu for matches
+"   - `:cc nr` ~ jump to specific find
+ set grepprg=rg\ --line-number\ --column
+ set grepformat=%f:%l:%c:%m
+ command! -nargs=+ Rg
+      \ tabnew |
+      \ execute 'silent grep ' . <q-args> |
+      \ copen
+
 " Vim not reporing as "vi"
 " [Reference](https://www.youtube.com/watch?v=XA2WjJbmmoM)
  set nocompatible

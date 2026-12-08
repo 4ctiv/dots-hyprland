@@ -402,14 +402,6 @@ hl.window_rule({
 
 hl.window_rule({
     match = {
-        class = "^([Kk]itty)$",
-    },
-    ["suppress_event"] = "fullscreen",
-    ["fullscreen_state"] = "0 0",
-})
-
-hl.window_rule({
-  match = {
     class = "^(flameshot)$",
   },
   workspace = "special:screenshot",

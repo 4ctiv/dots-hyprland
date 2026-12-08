@@ -19,11 +19,9 @@ Note: This script wil use `hyprsunset` if avalable (all monitors)
 
 # Get brightness
 get_backlight() {
-  if [[ -f "$(which hyprsunset 2>/dev/null)" ]]; then
-    LIGHT="$(hyprctl hyprsunset gamma | sed 's/\.[0-9]*//g')"
-  else
-    LIGHT=$(printf "%.0f\n" $(xbacklight -get))
-  fi
+  LIGHT_1="$(hyprctl hyprsunset gamma | sed 's/\.[0-9]*//g')"
+  LIGHT_2=$(calc "int(1 / ($(brightnessctl m) / $(brightnessctl g)) * 100)")
+  LIGHT="$(calc "min($LIGHT_1,$LIGHT_2)")"
   echo "${LIGHT}"
   return "${LIGHT}"
 }
@@ -55,33 +53,28 @@ notify_user() {
 # Increase brightness
 inc_backlight() {
   old_backlight="$(get_backlight)"
-  if [[ -f "$(which hyprsunset 2>/dev/null)" ]]; then
-    brightnessctl set "$(brightnessctl max)" >/dev/null 2>/dev/null # fix brightnessctl setting
-    if [[ "$(get_backlight)" -ge "100" ]]; then
-      hyprctl hyprsunset gamma 100
-    else
-      hyprctl hyprsunset gamma +5
-    fi
+  if [[ "$(get_backlight)" -ge "100" ]]; then
+    brightnessctl s 100%
+    hyprctl hyprsunset gamma 100
   else
-    brightnessctl 5%+
+    brightnessctl s 5%+ ||\
+    hyprctl hyprsunset gamma +5
    #xbacklight -inc 5
-  fi &&\
+  fi
   notify_user
 }
 
 # Decrease brightness
 dec_backlight() {
   old_backlight="$(get_backlight)"
-  if [[ -f "$(which hyprsunset 2>/dev/null)" ]]; then
-    if [[ "$(get_backlight)" -le "10" ]]; then
-      hyprctl hyprsunset gamma 10
-    else
-      hyprctl hyprsunset gamma -5
-    fi
+  if [[ "$(get_backlight)" -le "10" ]]; then
+    brightnessctl s 10%
+    #hyprctl hyprsunset gamma 10
   else
-    brightnessctl 5%-
+    brightnessctl s 5%- ||\
+    hyprctl hyprsunset gamma -5
    #xbacklight -dec 5
-  fi &&\
+  fi
   notify_user
 }
 
@@ -94,7 +87,6 @@ enable_blue-light(){
 
 disable_blue-light(){
   if [[ -f "$(which hyprsunset 2>/dev/null)" ]]; then
-    
     hyprctl hyprsunset identity -q; # Disable blue light filter
     notify-send "Blue Light Filter [OFF]"
   fi

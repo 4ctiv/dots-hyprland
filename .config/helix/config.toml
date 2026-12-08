@@ -41,11 +41,11 @@ wrap-at-text-width = true
 [editor.inline-diagnostics]
 cursor-line = "warning"
 prefix-len = 1
+[editor.statusline]
 [editor.lsp]
 enable = true
 display-messages = true
 display-inlay-hints = true
-[editor.statusline]
 
 [keys.normal]
   F1  = "file_explorer_in_current_buffer_directory"
@@ -53,13 +53,15 @@ display-inlay-hints = true
   F9  = "goto_definition"
 C-F9  = ["vsplit", "jump_view_left", "goto_definition"]
 S-F9  = "jump_backward"
-  F10 = "goto_reference"
+  F10 = [ "rotate_view", "goto_reference" ]
+C-F10 = ["vsplit", "jump_view_left", "goto_reference"]
 S-F10 = "jump_backward"
   F11 = "global_search"
   F12 = "file_picker"
 
 d = { d = ["extend_to_line_bounds", "yank_to_clipboard", "delete_selection"] } # vim dd
 
+C-o = "symbol_picker" # File outline
 C-s = ":write"
 C-home = "goto_file_start"
 C-end = "goto_file_end"
