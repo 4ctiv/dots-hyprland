@@ -40,3 +40,31 @@ hl.on("hyprland.start", function()
 end)
 
 -- Further autostart apps in ~/.config/auostart/*.desktop
+
+-- Scratchpad
+-- hl.on("workspace.created", function(ws)
+--     if ws.is_empty then
+--         local cases = {
+--             ["special:special"] = function()
+--                 hl.dsp.exec_cmd(term, {
+--                     workspace = ws.name,
+--                     size = "1900 324", move = "10 40",
+--                     opacity = 0.7, float = true
+--                     }
+--                 )
+--             end,
+--             ["special:draw"] = function()
+--                 hl.dsp.exec_cmd(
+--                     "which gromit-mpx || " .. term .. " bash -c \"paru -S gromit-mpx\" ; gromit-mpx --active",
+--                     { workspace = ws.name }
+--                 )
+--             end,
+--             ["special:mail"] = function()
+--                 hl.dsp.exec_cmd("thunderbird", { workspace = ws.name })
+--             end
+--             ["default"] = function() print("Default Case") end
+--         }
+--         local action = cases[ws.name] or cases["default"]
+--         action()
+--     end
+-- end)

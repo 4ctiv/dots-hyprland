@@ -11,12 +11,15 @@
 "==============================================================================
 " CORE SETTINGS
 
+ " Fix msdos broken line endings (\n instead of \r\n)
+ set ffs=unix
+
 " Enable plugins
 "filetype plugin on
 "execute 'packadd linuxsty' " linuix kernel formatting
 
 " YCM Completion-menu
-set completeopt=menuone
+ set completeopt=menuone
 
 " =====================================
 " Plugin Settings
@@ -146,7 +149,7 @@ endif
  syntax enable
 
 " Highlight special characters
-set listchars=tab:⋅⋅,trail:␣,extends:>,precedes:<
+ set listchars=tab:⋅⋅,trail:␣,extends:>,precedes:<
 "set listchars+=space:␣,eol:$
  set list
 
@@ -229,7 +232,7 @@ endfunction
    endif
 
    set nolist
-   rightbelow vertical terminal ++close bash -c "glow -p \"%\""
+   rightbelow vertical terminal ++close bash -c "glow --images --line-numbers --width 80 -p \"%\""
    let l:term = bufnr('%')
    wincmd h | set list
 
@@ -268,7 +271,7 @@ endfunction
 " Render Markdown (Switch view via `[CTRL] + [W] + [W]`)
  nnoremap <C-p>   :call Open_Glow_Right_Split()<CR>
 
-" Toggle file outline (required plugin: tagbar)
+" Toggle file outline using ctags (required plugin: tagbar)
  nnoremap <C-l>   :TagbarToggle <CR>
 
 "======================================
@@ -323,6 +326,7 @@ endfunction
  nnoremap <C-F9>  :ALEGoToTypeDefinition -split  <CR>
  nnoremap   <F10> :ALEFindReferences -split      <CR>
  nnoremap <S-F10> :ALEFindReferences             <CR>
+ nnoremap <C-F10> :ALEGoToImplementation -split  <CR>
  nnoremap   <F11> :call <SID>SearchGitRepo('rg') <CR>
  nnoremap <S-F11> <C-O>
  nnoremap   <F12> :call <SID>SearchGitRepo('fzf')<CR>

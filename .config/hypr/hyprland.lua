@@ -102,19 +102,17 @@ require("hyprland-displays")
 -------------------------
 
 -- Scratchpad
--- hl.on(
---   "workspace.created",
---   function(ws)
---     if ws.name ~= "special:quaketerm" then return end
---     if not ws.is_empty then return end
-
---     hl.exec_cmd(term, { workspace = ws.name .. " silent" })
---   end
--- )
-hl.workspace_rule({
-  workspace = "special:special",
-  on_created_empty = "[workspace special:special; float; size 1900 324; move 10 40; silent; opacity 0.7;] " .. term,
-})
+hl.on("workspace.created", function(ws)
+    if ws.name ~= "special:special" then return end
+    if not ws.is_empty then return end
+    hl.exec_cmd(term, {
+      workspace = ws.name,
+      float = true,
+      size = "1900 324", move = "10 40",
+      opacity = 0.7
+    })
+  end
+)
 
 hl.curve("overshoot", { type = "bezier", points = { { 0.05, 0.9 }, { 0.1, 1.1 } } })
 hl.animation({
@@ -126,29 +124,37 @@ hl.animation({
 })
 
 -- Drawing
-hl.workspace_rule({
-  workspace = "special:draw",
-  gaps_in = 0,
-  gaps_out = 0,
-  on_created_empty = "[workspace special:draw] which gromit-mpx || " ..
-      term .. " bash -c \"paru -S gromit-mpx\" ; gromit-mpx --active",
-})
+hl.on("workspace.created", function(ws)
+    if ws.name ~= "special:draw" then return end
+    if not ws.is_empty then return end
+    hl.exec_cmd("killall gromit-mpx; gromit-mpx --active" , {
+      workspace = ws.name,
+      opacity = 0.7,
+    })
+  end
+)
 
 -- Screenshot
-hl.workspace_rule({
-  workspace = "special:screenshot",
-  gaps_in = 0,
-  gaps_out = 0,
-  on_created_empty = screenshot,
-})
+hl.on("workspace.created", function(ws)
+    if ws.name ~= "special:screenshot" then return end
+    if not ws.is_empty then return end
+    hl.exec_cmd(screenshot, {
+      workspace = ws.name, opacity = 0.7,
+      --gaps_in = 0, gaps_out = 0
+    })
+  end
+)
 
 -- Mail
-hl.workspace_rule({
-  workspace = "name:mail",
-  gaps_in = 0,
-  gaps_out = 0,
-  on_created_empty = "thunderbird",
-})
+hl.on("workspace.created", function(ws)
+    if ws.name ~= "special:mail" then return end
+    if not ws.is_empty then return end
+    hl.exec_cmd("thunderbird" , {
+      workspace = ws.name,
+      gaps_in = 0, gaps_out = 0,
+    })
+  end
+)
 
 --------------------------------------------------------------------------------
 ---                       Hyprland basic configuration                       ---

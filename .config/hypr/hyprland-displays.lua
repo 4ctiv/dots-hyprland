@@ -26,24 +26,33 @@ local dMon = "VNC2"
 ----------------
 --- Monitors ---
 ----------------
--- NOTE: ```bitdepth , 10``` may break obs screen-capture
+
+hl.exec_cmd("xrandr --output " .. mMon .. " --primary")
+
+-- NOTE: ```bitdepth = 10,``` may break obs screen-capture
 hl.monitor({
     output = "",
     mode = "preferred",
     position = "auto-left",
     scale = "1",
+    transform = 0,
+    --bitdepth = 10,
     vrr = 1,
     cm = "auto",
-})
-hl.monitor({
-    output = uMon,
     mirror = mMon,
-    mode = "preferred",
-    transform = 0,
-    position = "auto-up",
+    supports_hdr = 0,
+})
+
+hl.monitor({
+    output = lMon,
+    mode = "preferred", -- "1920x1080@60",
+    position = "auto-left",
     scale = "1",
     transform = 0,
+    --bitdepth = 10,
     vrr = 1,
+    cm = "auto",
+    supports_hdr = -1,
 })
 hl.monitor({
     output = mMon,
@@ -51,26 +60,10 @@ hl.monitor({
     position = "0x0",
     scale = "1",
     transform = 0,
+    --bitdepth = 10,
     vrr = 1,
     cm = "auto",
-})
-hl.exec_cmd("xrandr --output " .. mMon .. " --primary")
-hl.monitor({
-    output = dMon,
-    mode = "1280x720@30",
-    position = "auto-down",
-    scale = "1",
-    transform = 0,
-    vrr = 1,
-})
-hl.monitor({
-    output = lMon,
-    mode = "preferred", -- "1920x1080@60",
-    position = "auto-left",
-    scale = "1",
-    transform = 0,
-    vrr = 1,
-    cm = "auto",
+    supports_hdr = -1,
 })
 hl.monitor({
     output = rMon,
@@ -78,8 +71,30 @@ hl.monitor({
     position = "auto-right",
     scale = "1",
     transform = 0,
+    --bitdepth = 10,
     vrr = 1,
     cm = "auto",
+    supports_hdr = -1,
+})
+
+hl.monitor({
+    output = uMon,
+    mirror = mMon,
+    mode = "preferred",
+    transform = 0,
+    --bitdepth = 10,
+    position = "auto-up",
+    scale = "1",
+    vrr = 1,
+})
+hl.monitor({
+    output = dMon,
+    mode = "1280x720@30",
+    position = "auto-down",
+    scale = "1",
+    transform = 0,
+    --bitdepth = 10,
+    vrr = 1,
 })
 
 ------------------
@@ -120,7 +135,7 @@ hl.config({
         create_abstract_socket = true,
     },
     render = {
-        direct_scanout = 2,
+        direct_scanout = 0,
         cm_auto_hdr = 1,
         new_render_scheduling = true,
     },
