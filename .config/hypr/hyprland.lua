@@ -177,9 +177,10 @@ hl.window_rule({
     --initial_title = "^.*\\[[Ll]ocked\\].*$",
     initial_class = "^(org.keepassxc.KeePassXC|[Kk]ee[Pp]ass[Xx][Cc])$",
   },
+  pin = true,
   float = true,
   center = true,
-  --size = {math.max(800, hl.get_active_monitor().width / 2) , math.max(600, hl.get_active_monitor().height / 2)},
+  size = {math.max(800, hl.get_active_monitor().width * 3 / 5) , math.max(600, hl.get_active_monitor().height / 2)},
 })
 
 hl.window_rule({
@@ -221,7 +222,7 @@ hl.window_rule({
   no_blur = true,
   no_initial_focus = true,
   size = "(monitor_w*0.25) (monitor_h*0.25)",
-  move = "10 (monitor_h*0.75 - 10)",
+  move = "((monitor_w*0.75)-10) ((monitor_h*0.75)-10)",
   opacity = 0.8,
 })
 

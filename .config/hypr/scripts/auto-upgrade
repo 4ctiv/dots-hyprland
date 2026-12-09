@@ -41,6 +41,7 @@ fi
 
 # Only update if >= X packages are out of date (idea: stabe system intervalls)
 if [[ $out_of_date_packs -ge $OUTDATED_ALLOWED ]] || [[ $FORCE_UPDATE > 0 ]]; then
+  # systemd-inhibit --who="${0:?}" --why="installing packages" --mode="delay" \ # lock shutdown until script finishes to prevent partial installs
   kitty --name "Auto_Update" --title "Auto_Update" sh -c \
    "echo 'Requesting System upgrade ($out_of_date_packs packages)'; \
    pacman -Syu --noconfirm; \
