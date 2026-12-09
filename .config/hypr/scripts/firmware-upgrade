@@ -1,0 +1,24 @@
+#!/usr/bin/bash
+
+which fwupdmgr >/dev/null 2>/dev/null || {
+  echo "Missing software: fwupdmgr";
+  exit 1;
+}
+
+sudo fwupdmgr refresh;
+fwupdmgr get-updates && fwupdmgr update;
+
+
+# LUKS Update
+LUKS="$( lsblk -r -o NAME,FSTYPE | awk '/crypto_LUKS/{print $1; exit;}' )"
+if [[ -z "$LUKS" ]] && exit 0;
+
+## Backup Luks Header
+sudo cryptsetup luksDump "/dev/${LUKS:?}" 2>/dev/null # Show old status
+sudo cryptsetup luksHeaderBackup "/dev/${LUKS:?}" --header-backup-file ~/luks-header_$(date '+%F').img
+
+# Enroll new tpm2 key and regenerate initramfs (usually UKI)
+sudo systemd-cryptenroll --wipe-slot=tpm2 --tpm2-device=auto --tpm2-pcrs=0+7 /dev/nvme1n1p3
+sudo mkinitcpio -P || sudo dracut -f --regenerate-all
+
+exit 0;
