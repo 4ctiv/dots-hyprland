@@ -177,10 +177,9 @@ hl.window_rule({
     --initial_title = "^.*\\[[Ll]ocked\\].*$",
     initial_class = "^(org.keepassxc.KeePassXC|[Kk]ee[Pp]ass[Xx][Cc])$",
   },
-  pin = true,
   float = true,
   center = true,
-  size = {math.max(800, hl.get_active_monitor().width * 3 / 5) , math.max(600, hl.get_active_monitor().height / 2)},
+  --size = {math.max(800, hl.get_active_monitor().width / 2) , math.max(600, hl.get_active_monitor().height / 2)},
 })
 
 hl.window_rule({
